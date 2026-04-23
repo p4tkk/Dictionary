@@ -35,10 +35,15 @@ public abstract class AbstractDictionaryService implements DictionaryService {
         return data;
     }
 
+    @Override
+    public boolean isValidKey(String key) {
+        return key.matches(regex);
+    }
+
     /** Добавляет новую запись в конец файла, если ключ соответствует формату */
     @Override
     public void add(String key, String value) {
-        if (!key.matches(regex)) {
+        if (!isValidKey(key)) { // Используем новый метод для проверки
             System.out.println("Ошибка: ключ не соответствует требованиям языка!");
             return;
         }

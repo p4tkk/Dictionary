@@ -16,4 +16,7 @@ public interface DictionaryService {
 
     /** Получить описание словаря и путь к файлу для вывода в меню */
     String getName();
+
+    /** Проверить, соответствует ли ключ правилам данного словаря */
+    boolean isValidKey(String key);
 }

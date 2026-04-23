@@ -70,9 +70,15 @@ public class Main {
                 case "2" -> {
                     System.out.print("Введите ключ: ");
                     String k = sc.nextLine();
-                    System.out.print("Введите перевод: ");
-                    String v = sc.nextLine();
-                    service.add(k, v);
+
+                    if (!service.isValidKey(k)) {
+                        System.out.println("Ошибка: ключ не соответствует формату словаря!");
+                    } else {
+                        System.out.print("Введите перевод: ");
+                        String v = sc.nextLine();
+                        service.add(k, v);
+                        System.out.println("Запись успешно добавлена.");
+                    }
                 }
                 /** Удаление строки из файла по введеному ключу */
                 case "3" -> {
